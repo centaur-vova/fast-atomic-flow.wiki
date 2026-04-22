@@ -34,4 +34,33 @@ curl -X POST https://fast.af.l3373.xyz/api/task/status \
     "worker": 2,
     "message": "Checking semaphore",
     "meta": {"job": "App\\\\Jobs\\\\SendEmail", "user_id": 42}
-  }'
+  }
+```
+
+## Response
+
+### Success
+
+```json
+{
+  "success": true,
+  "message": "Task created"
+}
+```
+
+### Error
+```json
+{
+  "success": false,
+  "message": "Missing id or status"
+}
+```
+
+### Error responses
+
+| HTTP status | Description                          |
+|-------------|--------------------------------------|
+| 400         | Validation error                     |
+| 401         | Unauthorized                         |
+| 429         | Rate limit exceeded                  |
+| 500         | Internal server error                |
