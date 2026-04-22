@@ -2,22 +2,21 @@
 
 ## Laravel
 
-### Install via Composer (soon)
-
-### Manual setup
-
-Add middleware or use HTTP client:
+### Via HTTP Client
 
 ```php
 use Illuminate\Support\Facades\Http;
 
-Http::post('https://fast.af.l3373.xyz/api/task/status', [
-    'headers' => [
-        'Authorization' => 'Bearer ' . env('API_TOKEN'),
-    ],
-    'json' => [
-        'id' => $job->jobId,
+Http::withToken(config('services.fast_atomic_flow.token'))
+    ->post('https://fast.af.l3373.xyz/api/task/status', [
+        'id' => $job->getJobId(),
         'status' => 'processing',
-        // ...
-    ],
-]);
+        'mc' => 4,
+        'progress' => 0,
+        'worker' => null,
+        'message' => 'Job started',
+        'meta' => [
+            'job_class' => get_class($job),
+            'attempt' => $job->attempts(),
+        ],
+    ]);
