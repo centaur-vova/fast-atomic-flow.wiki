@@ -20,3 +20,18 @@ Http::withToken(config('services.fast_atomic_flow.token'))
             'attempt' => $job->attempts(),
         ],
     ]);
+```
+
+### Configuration
+
+Add to `config/services.php`:
+```php
+'fast_atomic_flow' => [
+    'token' => env('FAST_ATOMIC_FLOW_TOKEN'),
+],
+```
+
+And to `.env`:
+```bash
+FAST_ATOMIC_FLOW_TOKEN=your-token
+```
