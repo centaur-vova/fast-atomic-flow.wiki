@@ -1,4 +1,6 @@
-# Integration
+> ⚠️ **Integration is not yet implemented**  
+> This documentation is a draft. The endpoints described below do **not** exist yet.  
+> Status: *planned for future releases after the stable release of the demo.*
 
 ## Laravel
 
