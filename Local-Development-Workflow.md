@@ -1,5 +1,3 @@
-# Local Development Workflow
-
 > **Horse philosophy:** I'm not a fan of `docker compose` for local development. When PHP 8.4 and Go are already on my machine, I want full control. No magic. No "it works on my machine" — because it's *literally* my machine.
 
 ## Prerequisites
