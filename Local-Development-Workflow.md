@@ -41,6 +41,9 @@ services:
 Change these lines:
 
 ```diff
+- API_URL=http://api:8081
++ API_URL=http://localhost:8081
+
 - NATS_HOST=deez-nutz
 + NATS_HOST=127.0.0.1
 
@@ -58,7 +61,7 @@ Change these lines:
 ### 4. Install dependencies
 
 ```
-# Install Go dependencies (ws-proxy)
+# Install Go dependencies (ws-proxy & api)
 cd go
 go mod tidy
 
@@ -86,22 +89,29 @@ Wait for `Server is ready` message.
 **Terminal 2 — Go WebSocket proxy:**
 ```
 cd go
-go run cmd/proxy/main.go
+go run cmd/ws-proxy/main.go
 ```
-You should see `WebSocket proxy started on :8080`.
+You should see `msg="WebSocket Gateway ready" port=8080`.
 
-**Terminal 3 — PHP Swoole app:**
+**Terminal 3 — Go API (Semaphore):**
+```
+cd go
+go run cmd/api/main.go
+```
+You should see `msg="API server started" port=8081`.
+
+**Terminal 4 — PHP Swoole app:**
 ```
 make run
 # or directly: php bin/server.php
 ```
-Expected output: `Swoole HTTP server started on 0.0.0.0:9501`
+Expected output: `LISTEN : http://0.0.0.0:9501`
 
 ### 6. Open browser
 
 Go to [http://localhost:9501](http://localhost:9501)
 
-You should see the task board. If not — check that all three terminals are still running and have no red errors.
+You should see the task board. If not — check that all four terminals are still running and have no red errors.
 
 ## Why this setup?
 
@@ -109,7 +119,7 @@ You should see the task board. If not — check that all three terminals are sti
 |------|-----|
 | NATS in Docker | Because installing NATS natively is pain. One `docker compose up` and you're done. |
 | Go & PHP natively | Instant feedback. Change code → restart process. No rebuild, no `docker cp`, no waiting. |
-| Three terminals | Each service logs independently. You see exactly what fails, when it fails. |
+| Four terminals | Each service logs independently. You see exactly what fails, when it fails. |
 | `make run` | Wraps the Swoole start command. Because typing `php bin/server.php` is for ponies. |
 
 ## Troubleshooting
@@ -117,6 +127,7 @@ You should see the task board. If not — check that all three terminals are sti
 **Port already in use:**
 - 4222 (NATS) → change `NATS_PORT` in `.env` and docker-compose.yaml
 - 8080 (WS proxy) → change `WS_PORT` in `.env`
+- 8081 (Go API) → change `API_PORT` and `API_URL` in `.env`
 - 9501 (HTTP) → change `SERVER_PORT` in `.env`
 
 **NATS connection refused:**
