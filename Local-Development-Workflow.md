@@ -15,7 +15,7 @@
 ### 1. Clone & prepare
 
 ```bash
-git clone https://github.com/shmandalf/fast-atomic-flow.git
+git clone https://github.com/centaur-vova/fast-atomic-flow.git
 cd fast-atomic-flow
 cp .env.example .env
 ```
