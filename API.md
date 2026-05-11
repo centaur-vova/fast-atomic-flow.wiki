@@ -36,7 +36,7 @@ curl -X POST https://fast.af.l3373.xyz/api/task/status \
     "worker": 2,
     "message": "Checking semaphore",
     "meta": {"job": "App\\\\Jobs\\\\SendEmail", "user_id": 42}
-  }
+  }'
 ```
 
 ## Response
