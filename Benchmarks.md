@@ -16,4 +16,5 @@ Comparison between local PHP Atomic semaphore and distributed Go + Redis/Lua sem
 Choose based on your architecture: local semaphore for a single pod, distributed for a cluster.
 
 ## Benchmark Environment
-<img width="2388" height="1072" alt="image" src="https://github.com/user-attachments/assets/d839194d-7302-414f-a9d6-1f155891784a" />
+
+<img alt="neofetch" src="https://github.com/user-attachments/assets/d839194d-7302-414f-a9d6-1f155891784a" />
