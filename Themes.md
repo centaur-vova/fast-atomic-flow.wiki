@@ -105,8 +105,8 @@ A generator is a function `(seed) => cssColor`, where `seed` is a number.
 By default, `seed` is the task's `mc` (max concurrency). To use the task's unique `id` instead, prefix the generator name with `*`:
 
 ```yaml
-color_generator: "neon"      # seed = mc (same color for whole batch)
-color_generator: "*matrix"   # seed = task.id (unique color per task)
+color_generator: "neon"      # seed = mc — same color for tasks with the same mc
+color_generator: "*matrix"   # seed = hash(task.id) — color from palette, distributed by task id
 ```
 
 The `*` prefix is useful for themes where all tasks share the same `mc` (e.g. Nitro mode with `mc = 255`), but you still want visual variety.
